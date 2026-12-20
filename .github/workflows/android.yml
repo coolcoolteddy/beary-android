@@ -22,6 +22,9 @@ jobs:
           java-version: '17'
           cache: gradle
 
+      - name: Run unit tests
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
       - name: Assemble debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
 
@@ -30,4 +33,11 @@ jobs:
         with:
           name: beary-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Upload Room schemas
+        uses: actions/upload-artifact@v4
+        with:
+          name: beary-room-schemas
+          path: app/schemas
           if-no-files-found: error
