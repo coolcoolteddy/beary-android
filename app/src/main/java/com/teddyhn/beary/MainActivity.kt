@@ -12,7 +12,7 @@ import com.teddyhn.beary.ui.theme.BearyTheme
 class MainActivity : ComponentActivity() {
 
     private val repository by lazy {
-        RoomDiaryRepository(BearyDatabase.create(this).diaryDao())
+        RoomDiaryRepository(BearyDatabase.create(this))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

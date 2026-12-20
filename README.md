@@ -38,8 +38,13 @@ beary-android/
 - 编辑器：新建/编辑同一屏，保存落盘后回时间线；编辑已有篇可删除（确认后真删，
   回收站后续切片）。元信息行只显日期，天气/地点/标签入口未接不假装。
 - 回顾：空态「写下第一篇，这里慢慢长出来。」，热力图/月历后续切片。
-- 数据：Room 落盘（`beary.db`，version 1，exportSchema 暂关，正式版前打开并写迁移，
-  不许 destructive migration）。置顶在前、创建时间倒序，Flow 自动刷新列表。
+- 数据：Room 落盘（`beary.db`，version 2，exportSchema 打开、schema 生成到
+  `app/schemas/`；迁移只许写 Migration，不许 destructive migration）。
+  数据模型与 iOS 对齐（`docs/protocol/data-model.md`）：diary_entries 补齐
+  暗格/上锁/只留本机/时区/位置/天气/引用等字段，归属本走 books +
+  book_assignments 指派表，另有 entry_tags/comments/bookmarks/snapshots/
+  attachments/drafts/trash/templates/settings 表（DAO 基础 CRUD，UI 未接）。
+  时间线置顶在前、创建时间倒序、id 破平局，暗格篇不进时间线，Flow 自动刷新。
 - 图标：iOS 官方手绘原图（logo 大写 Beary、home/history/plus/back/search/calendar/trash），
   启动图标为官方 AppIcon 缩放的各密度 mipmap。不自画、不矢量化。
 - 未做：附件、暗格、上锁、快照、评论、批注、同步、Plus、导航库、深色图标变体。

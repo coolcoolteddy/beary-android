@@ -5,6 +5,11 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// Room schema 导出到 app/schemas/ 并随仓库提交（exportSchema=true）
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 android {
     namespace = "com.teddyhn.beary"
     compileSdk = 35

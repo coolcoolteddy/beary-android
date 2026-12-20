@@ -57,12 +57,12 @@ fun BearyApp(repository: DiaryRepository) {
                                 updatedAtEpochMillis = now,
                             )
                         } else {
+                            // 新建篇 updatedAt 留 null=从未编辑（协议 §0）
                             DiaryEntry(
                                 id = UUID.randomUUID().toString(),
                                 title = title,
                                 body = body,
                                 createdAtEpochMillis = now,
-                                updatedAtEpochMillis = now,
                             )
                         },
                     )
